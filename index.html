@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureVPN — Arzan we Çalt</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #080c10; --bg2: #0d1117; --bg3: #111820;
+  --cyan: #00e5ff; --green: #00ff88;
+  --border: rgba(0,229,255,0.12); --text: #e8f4f8; --muted: #4a6670;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+.bg-grid { position: fixed; inset: 0; z-index: 0; background-image: linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px); background-size: 50px 50px; pointer-events: none; }
+.bg-glow { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,229,255,0.08) 0%, transparent 60%); pointer-events: none; }
+section, header, footer { position: relative; z-index: 1; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; background: rgba(8,12,16,0.85); }
+.logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.1em; color: var(--cyan); text-shadow: 0 0 20px rgba(0,229,255,0.4); }
+.logo span { color: var(--text); }
+.nav-badge { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--green); border: 1px solid var(--green); padding: 4px 12px; border-radius: 100px; letter-spacing: 0.05em; animation: pulse-border 2s infinite; }
+@keyframes pulse-border { 0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,0.3)}50%{box-shadow:0 0 0 6px rgba(0,255,136,0)} }
+.hero { padding: 100px 40px 80px; max-width: 900px; margin: 0 auto; text-align: center; animation: fadeIn 0.8s ease both; }
+.hero-tag { display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--cyan); background: rgba(0,229,255,0.06); border: 1px solid var(--border); padding: 6px 18px; margin-bottom: 28px; border-radius: 2px; }
+.hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(60px,12vw,110px); line-height: 0.9; color: var(--text); margin-bottom: 24px; }
+.hero h1 .accent { color: var(--cyan); text-shadow: 0 0 40px rgba(0,229,255,0.5); }
+.hero p { font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 500px; margin: 0 auto 40px; font-weight: 300; }
+.hero-cta { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.btn-primary { background: var(--cyan); color: var(--bg); font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; padding: 14px 32px; border: none; cursor: pointer; text-decoration: none; letter-spacing: 0.05em; transition: all 0.2s; clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); }
+.btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,229,255,0.3); }
+.btn-secondary { background: transparent; color: var(--text); font-family: 'Space Mono', monospace; font-size: 13px; padding: 14px 32px; border: 1px solid var(--border); cursor: pointer; text-decoration: none; letter-spacing: 0.05em; transition: all 0.2s; }
+.btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+.stats { display: flex; justify-content: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); animation: fadeIn 0.8s ease 0.2s both; }
+.stat { flex: 1; max-width: 220px; padding: 32px 20px; text-align: center; border-right: 1px solid var(--border); }
+.stat:last-child { border-right: none; }
+.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--cyan); line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+.pricing-section { padding: 80px 24px; max-width: 900px; margin: 0 auto; animation: fadeIn 0.8s ease 0.3s both; }
+.section-header { text-align: center; margin-bottom: 50px; }
+.section-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--text); margin-bottom: 10px; }
+.section-header p { color: var(--muted); font-size: 15px; font-weight: 300; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px; }
+.plan { background: var(--bg2); border: 1px solid var(--border); padding: 32px 28px; position: relative; transition: all 0.3s; cursor: pointer; }
+.plan:hover { border-color: var(--cyan); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,229,255,0.1); }
+.plan.popular { border-color: var(--cyan); background: linear-gradient(135deg,rgba(0,229,255,0.05),var(--bg2)); }
+.popular-badge { position: absolute; top: -1px; right: 20px; background: var(--cyan); color: var(--bg); font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700; padding: 4px 12px; letter-spacing: 0.1em; }
+.plan-name { font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.plan-price { font-family: 'Bebas Neue', sans-serif; font-size: 64px; line-height: 1; color: var(--text); margin-bottom: 4px; }
+.plan-price sup { font-size: 24px; vertical-align: top; margin-top: 12px; display: inline-block; color: var(--cyan); }
+.plan-period { font-size: 12px; color: var(--muted); margin-bottom: 24px; font-family: 'Space Mono', monospace; }
+.plan-features { list-style: none; margin-bottom: 28px; }
+.plan-features li { font-size: 13px; color: var(--text); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; gap: 10px; font-weight: 300; }
+.plan-features li::before { content: '→'; color: var(--cyan); font-family: 'Space Mono', monospace; font-size: 11px; flex-shrink: 0; }
+.plan-btn { width: 100%; padding: 13px; background: transparent; border: 1px solid var(--cyan); color: var(--cyan); font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.1em; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+.plan-btn:hover, .plan.popular .plan-btn { background: var(--cyan); color: var(--bg); }
+.how-section { padding: 60px 24px; max-width: 800px; margin: 0 auto; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.step { background: var(--bg2); padding: 32px 24px; }
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: rgba(0,229,255,0.15); line-height: 1; margin-bottom: 12px; }
+.step h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.step p { font-size: 12px; color: var(--muted); line-height: 1.6; font-weight: 300; }
+.modal-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--bg2); border: 1px solid var(--cyan); padding: 40px; max-width: 440px; width: 100%; position: relative; box-shadow: 0 0 80px rgba(0,229,255,0.15); animation: modalIn 0.3s ease; }
+@keyframes modalIn { from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)} }
+.modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: var(--muted); font-size: 24px; cursor: pointer; }
+.modal h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--cyan); margin-bottom: 6px; }
+.modal p { font-size: 13px; color: var(--muted); margin-bottom: 28px; font-weight: 300; }
+.order-summary { background: var(--bg3); border: 1px solid var(--border); padding: 16px 20px; margin-bottom: 24px; font-family: 'Space Mono', monospace; font-size: 13px; }
+.order-row { display: flex; justify-content: space-between; padding: 6px 0; color: var(--text); }
+.order-row.total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 14px; font-size: 16px; font-weight: 700; color: var(--cyan); }
+.contact-info { background: rgba(0,229,255,0.04); border: 1px solid var(--border); border-left: 3px solid var(--cyan); padding: 16px 20px; font-size: 13px; line-height: 1.8; color: var(--text); font-weight: 300; }
+.contact-info strong { color: var(--cyan); font-family: 'Space Mono', monospace; font-weight: 400; }
+.contact-info a { color: var(--cyan); text-decoration: none; }
+footer { border-top: 1px solid var(--border); padding: 30px 40px; text-align: center; font-size: 12px; color: var(--muted); font-family: 'Space Mono', monospace; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+@media(max-width:600px){ nav{padding:16px 20px} .hero{padding:60px 20px 50px} .stats{flex-wrap:wrap} .stat{border-right:none;border-bottom:1px solid var(--border)} .modal{padding:28px 20px} }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<nav>
+  <div class="logo">Secure<span>VPN</span></div>
+  <div class="nav-badge">● IŞLEÝÄR</div>
+</nav>
+<section class="hero">
+  <div class="hero-tag">🔒 Howpsuz · Çalt · Arzan</div>
+  <h1>Internet<br><span class="accent">Azatlygy</span></h1>
+  <p>Islendik sahypany açyň, howpsuz giriň. Günlik diňe <strong style="color:var(--cyan)">5 ₽</strong> — çaý puluňa!</p>
+  <div class="hero-cta">
+    <a href="#pricing" class="btn-primary">Satyn almak</a>
+    <a href="#how" class="btn-secondary">Nähili işleýär?</a>
+  </div>
+</section>
+<div class="stats">
+  <div class="stat"><div class="stat-num">99%</div><div class="stat-label">Işleýiş wagty</div></div>
+  <div class="stat"><div class="stat-num">5 sek</div><div class="stat-label">Kod gowşurma</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Goldaw</div></div>
+</div>
+<section class="pricing-section" id="pricing">
+  <div class="section-header"><h2>Bahalar</h2><p>Saýla, töle, ulan — bu kadar ýönekeý</p></div>
+  <div class="plans">
+    <div class="plan" onclick="openModal('gunlik')">
+      <div class="plan-name">Günlik</div>
+      <div class="plan-price"><sup>₽</sup>5</div>
+      <div class="plan-period">// 1 gün</div>
+      <ul class="plan-features"><li>1 günlük giriş</li><li>Çalt birikme</li><li>Başlangyç üçin amatly</li><li>Derrew kod iberilýär</li></ul>
+      <button class="plan-btn">Satyn al</button>
+    </div>
+    <div class="plan" onclick="openModal('hepdelik')">
+      <div class="plan-name">Hepdelik</div>
+      <div class="plan-price"><sup>₽</sup>89</div>
+      <div class="plan-period">// 7 gün</div>
+      <ul class="plan-features"><li>7 günlük giriş</li><li>Günlik 15₽-dan arzan</li><li>Çalt birikme</li><li>Derrew kod iberilýär</li></ul>
+      <button class="plan-btn">Satyn al</button>
+    </div>
+    <div class="plan popular" onclick="openModal('aylyk')">
+      <div class="popular-badge">★ MEŞHUR</div>
+      <div class="plan-name">Aýlyk</div>
+      <div class="plan-price"><sup>₽</sup>150</div>
+      <div class="plan-period">// 30 gün</div>
+      <ul class="plan-features"><li>30 günlük giriş</li><li>Iň arzan — günde 5₽</li><li>Çalt birikme</li><li>Derrew kod iberilýär</li><li>Prioritet goldaw</li></ul>
+      <button class="plan-btn">Satyn al</button>
+    </div>
+  </div>
+</section>
+<section class="how-section" id="how">
+  <div class="section-header"><h2>Nähili işleýär?</h2><p>4 ädimde VPN al</p></div>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><h3>Meýilnama saýla</h3><p>Günlik, hepdelik ýa-da aýlyk saýla</p></div>
+    <div class="step"><div class="step-num">02</div><h3>Habarlaş</h3><p>Telegram ýa WhatsApp arkaly ýüz tut</p></div>
+    <div class="step"><div class="step-num">03</div><h3>Tölegi geçir</h3><p>Sberbank bilen töleg et</p></div>
+    <div class="step"><div class="step-num">04</div><h3>Kody al & ulan</h3><p>Derrew VPN kodyňy iberýäris!</p></div>
+  </div>
+</section>
+<footer>
+  <div>© 2025 SecureVPN · Ähli hukuklar goralýar</div>
+  <div style="margin-top:8px;color:rgba(74,102,112,0.6)">// Howpsuz · Çalt · Ygtybarly</div>
+</footer>
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h3 id="modalTitle">Satyn almak</h3>
+    <p id="modalSubtitle">Aşakdaky maglumatlara görä habarlaşyň</p>
+    <div class="order-summary">
+      <div class="order-row"><span>Meýilnama</span><span id="sumPlan">—</span></div>
+      <div class="order-row"><span>Möhlet</span><span id="sumPeriod">—</span></div>
+      <div class="order-row total"><span>Jemi</span><span id="sumPrice">—</span></div>
+    </div>
+    <div class="contact-info">
+      Töleg geçirmek we kod almak üçin:<br><br>
+      <strong>Telegram:</strong> <a href="https://t.me/sapa006" target="_blank">@sapa006</a><br>
+      <strong>WhatsApp:</strong> <a href="https://wa.me/79023172066" target="_blank">+7 902 317 20 66</a><br><br>
+      <span style="color:var(--muted);font-size:11px">Tölegden soň 5 minutda kod iberilýär ✓</span>
+    </div>
+  </div>
+</div>
+<script>
+const plans = {
+  gunlik:   { name:'Günlik',   period:'1 gün',  price:'5 ₽' },
+  hepdelik: { name:'Hepdelik', period:'7 gün',  price:'89 ₽' },
+  aylyk:    { name:'Aýlyk',    period:'30 gün', price:'150 ₽' }
+};
+function openModal(t){ const p=plans[t]; document.getElementById('modalTitle').textContent=p.name+' meýilnama'; document.getElementById('sumPlan').textContent=p.name; document.getElementById('sumPeriod').textContent=p.period; document.getElementById('sumPrice').textContent=p.price; document.getElementById('modal').classList.add('active'); }
+function closeModal(){ document.getElementById('modal').classList.remove('active'); }
+document.getElementById('modal').addEventListener('click',function(e){ if(e.target===this)closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); });
+</script>
+</body>
+</html>
